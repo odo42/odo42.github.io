@@ -1,1145 +1,221 @@
-<!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oanh DO — Administratrice Systèmes, Réseaux & Sécurité</title>
-  <style>
-    /* Rosé Pine & Rosé Pine Dawn Theme Palette */
-:root[data-theme="dark"] {
-  --bg: #191724;              /* Base */
-  --bg-elevated: #1f1d2e;     /* Surface */
-  --bg-card: #1f1d2e;         /* Surface */
-  --bg-pill: #26233a;         /* Overlay */
-  --border: #403d52;          /* Highlight High */
-  --text: #e0def4;            /* Text */
-  --text-muted: #908caa;      /* Subtle */
-  --accent: #ebbcba;          /* Rose */
-  --accent-secondary: #c4a7e7;/* Iris */
-  --accent-soft: rgba(235, 188, 186, 0.14);
-  --green: #9ccfd8;           /* Foam */
-  --green-soft: rgba(156, 207, 216, 0.14);
-  --nav-bg: rgba(25, 23, 36, 0.88);
-  --btn-text: #191724;
-}
-
-:root[data-theme="light"] {
-  --bg: #faf4ed;              /* Dawn Base */
-  --bg-elevated: #fffaf3;     /* Dawn Surface */
-  --bg-card: #fffaf3;         /* Dawn Surface */
-  --bg-pill: #f2e9e1;         /* Dawn Overlay */
-  --border: #dfdad9;          /* Dawn Highlight High */
-  --text: #575279;            /* Dawn Text */
-  --text-muted: #797593;      /* Dawn Subtle */
-  --accent: #b4637a;          /* Dawn Love */
-  --accent-secondary: #907aa9;/* Dawn Iris */
-  --accent-soft: rgba(180, 99, 122, 0.12);
-  --green: #56949f;           /* Dawn Foam */
-  --green-soft: rgba(86, 148, 159, 0.14);
-  --nav-bg: rgba(250, 244, 237, 0.9);
-  --btn-text: #fffaf3;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Sticky Top Navbar */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.brand {
-  font-weight: 700;
-  font-size: 1.08rem;
-  letter-spacing: -0.01em;
-  color: var(--accent);
-}
-
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 22px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.nav-links a:hover {
-  color: var(--accent);
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--green-soft);
-  color: var(--green);
-  border: 1px solid rgba(156, 207, 216, 0.3);
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-}
-
-.theme-btn {
-  background: var(--bg-pill);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-
-.theme-btn:hover {
-  border-color: var(--accent);
-}
-
-/* Main Container */
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Hero Section */
-.hero {
-  padding: 64px 0 48px;
-  display: grid;
-  grid-template-columns: 1.35fr 0.95fr;
-  gap: 40px;
-  align-items: start;
-  border-bottom: 1px solid var(--border);
-}
-
-.hero-eyebrow {
-  font-size: 0.88rem;
-  color: var(--accent-secondary);
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.hero h1 {
-  font-size: 2.8rem;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-  color: var(--accent);
-}
-
-.hero-subtitle {
-  font-size: 1.15rem;
-  color: var(--text);
-  margin-bottom: 20px;
-  font-weight: 500;
-}
-
-.hero-bio {
-  color: var(--text-muted);
-  font-size: 0.98rem;
-  margin-bottom: 28px;
-}
-
-.hero-bio strong {
-  color: var(--text);
-}
-
-/* 4 Stat Cards Row */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 28px;
-}
-
-.stat-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-
-.stat-value {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--accent-secondary);
-  display: block;
-}
-
-.stat-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-
-/* Hero Action Buttons */
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.btn {
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text);
-  transition: all 0.2s ease;
-}
-
-.btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--btn-text);
-  border-color: var(--accent);
-  font-weight: 600;
-}
-
-.btn-primary:hover {
-  opacity: 0.9;
-  color: var(--btn-text);
-}
-
-/* Right Hero Status Card ("En ce moment") */
-.now-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
-}
-
-.now-header {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  font-weight: 700;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-
-.now-item {
-  margin-bottom: 16px;
-}
-
-.now-item:last-child {
-  margin-bottom: 0;
-}
-
-.now-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 3px;
-}
-
-.now-item p {
-  font-size: 0.9rem;
-  color: var(--text);
-}
-
-/* Sections */
-section {
-  padding: 56px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-header {
-  margin-bottom: 32px;
-}
-
-.section-header h2 {
-  font-size: 1.75rem;
-  margin-bottom: 6px;
-  color: var(--accent);
-}
-
-.section-header p {
-  color: var(--text-muted);
-  font-size: 0.96rem;
-}
-
-/* Parcours Columns */
-.parcours-group {
-  margin-bottom: 36px;
-}
-
-.parcours-group:last-child {
-  margin-bottom: 0;
-}
-
-.group-title {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-secondary);
-  margin-bottom: 16px;
-  font-weight: 700;
-}
-
-.timeline-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.card:hover {
-  border-color: var(--accent);
-}
-
-.card-date {
-  font-size: 0.8rem;
-  color: var(--accent-secondary);
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.card h3 {
-  font-size: 1.08rem;
-  margin-bottom: 4px;
-  color: var(--text);
-}
-
-.card-org {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
-
-.card p.card-desc {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  margin-bottom: 14px;
-}
-
-.card ul {
-  padding-left: 18px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 14px;
-}
-
-.card li {
-  margin-bottom: 5px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-}
-
-.tag {
-  background: var(--bg-pill);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 0.78rem;
-}
-
-/* Projets Section */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.pipeline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  background: var(--bg-pill);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.pipeline-arrow {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.project-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-
-.repo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.repo-link:hover {
-  text-decoration: underline;
-}
-
-/* Compétences Grid (2x2) */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.skill-card-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.skill-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.skill-card-head h3 {
-  font-size: 1.05rem;
-  margin-bottom: 0;
-}
-
-.skill-card-head span {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-/* Certifications Grid */
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
-
-.cert-issuer {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-secondary);
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.cert-status {
-  display: inline-block;
-  font-size: 0.78rem;
-  background: var(--green-soft);
-  color: var(--green);
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin: 8px 0;
-}
-
-/* Contact Section */
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin: 24px 0;
-}
-
-.contact-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.contact-item span {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.contact-item a,
-.contact-item strong {
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.contact-item a:hover {
-  color: var(--accent);
-}
-
-/* Footer */
-footer {
-  padding: 32px 0;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-footer a {
-  color: var(--accent);
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr;
-  }
-  .skills-grid,
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-  .contact-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .nav-links {
-    display: none;
-  }
-  .hero h1 {
-    font-size: 2.1rem;
-  }
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-}
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.77">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; color: #0000e3; -webkit-text-stroke: #0000e3}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p4 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; color: #0000e9; -webkit-text-stroke: #0000e3}
+    li.li1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; color: #0000e3; -webkit-text-stroke: #0000e3}
+    li.li2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    span.s1 {text-decoration: underline ; font-kerning: none}
+    span.s2 {-webkit-text-stroke: 0px #000000}
+    span.s3 {font-kerning: none}
+    span.s4 {font: 11.0px 'Hiragino Sans'; font-kerning: none; color: rgba(0, 0, 0, 0.85); background-color: #a4a4a4; -webkit-text-stroke: 0px rgba(0, 0, 0, 0.85)}
+    span.s5 {font: 11.0px 'Helvetica Neue'; font-kerning: none; color: rgba(0, 0, 0, 0.85); background-color: #a4a4a4; -webkit-text-stroke: 0px rgba(0, 0, 0, 0.85)}
+    span.s6 {font-kerning: none; -webkit-text-stroke: 0px #000000}
+    span.s7 {text-decoration: underline ; font-kerning: none; color: #0000e3}
+    span.s8 {font-kerning: none; color: #0000e3; -webkit-text-stroke: 0px #000000}
+    span.s9 {text-decoration: underline ; font-kerning: none; color: #0000e9; -webkit-text-stroke: 0px #0000e3}
+    span.s10 {font: 12.0px Symbol; font-kerning: none}
+    span.s11 {font: 12.0px 'Songti SC'; text-decoration: underline ; font-kerning: none; color: #0000e9}
+    span.s12 {text-decoration: underline ; font-kerning: none; color: #0000e3; -webkit-text-stroke: 0px #0000e3}
+    ul.ul1 {list-style-type: disc}
   </style>
 </head>
 <body>
-
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="#hero" class="brand">Oanh DO</a>
-
-      <ul class="nav-links">
-        <li><a href="#about">Profil</a></li>
-        <li><a href="#parcours">Parcours</a></li>
-        <li><a href="#skills">Compétences</a></li>
-        <li><a href="#projects">Projets</a></li>
-        <li><a href="#certif">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-right">
-        <span class="status-pill">
-          <span class="status-dot"></span>
-          Stage · Avril 2027
-        </span>
-        <button id="theme-toggle" class="theme-btn" aria-label="Changer de thème">◐ Clair</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- HERO SECTION -->
-    <section id="hero" class="hero">
-      <div>
-        <div class="hero-eyebrow">Bachelor 3 AIS — École La Plateforme, Lille — 2026 / 2027</div>
-        <h1>Oanh DO</h1>
-        <p class="hero-subtitle">Réseaux · Sécurité · Systèmes · Exploitation &amp; Supervision</p>
-
-        <p id="about" class="hero-bio">
-          Administratrice systèmes et réseaux en formation AIS à <strong>La Plateforme Lille</strong>, je m'appuie sur près de cinq ans de support technique N2 dans des environnements internationaux. J'ai diagnostiqué et résolu des incidents logiciels et matériels complexes, formé une équipe de dix techniciens et rédigé la documentation technique, et j'administre aujourd'hui des systèmes Linux et Windows Server en formation.
-        </p>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-value">~5 ANS</span>
-            <span class="stat-label">Support Tech N2</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-value">2 LABS</span>
-            <span class="stat-label">Documentés GitHub</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-value">CISCO</span>
-            <span class="stat-label">CyberOps Assoc.</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-value">FR / EN</span>
-            <span class="stat-label">C1 &amp; Bilingue</span>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-          <a href="https://github.com/odo42" target="_blank" class="btn">GitHub</a>
-          <a href="https://www.linkedin.com/in/oanhdo42" target="_blank" class="btn">LinkedIn</a>
-          <a href="mailto:oanhdo42@gmail.com" class="btn">Contact</a>
-        </div>
-      </div>
-
-      <!-- RIGHT STATUS CARD -->
-      <aside class="now-card">
-        <div class="now-header">En ce moment — Objectif 2027</div>
-
-        <div class="now-item">
-          <span class="now-tag">Recherche de stage</span>
-          <p>Réseaux &amp; Sécurité — Exploitation, Supervision &amp; Infrastructure (8 à 10 semaines dès le 12 avril 2027).</p>
-        </div>
-
-        <div class="now-item">
-          <span class="now-tag">Poursuite d'études</span>
-          <p>Possibilité d'alternance dès septembre 2027 (Mastère / MSc Cloud, Sécurité et Infrastructure).</p>
-        </div>
-
-        <div class="now-item">
-          <span class="now-tag">Labs &amp; Réalisations</span>
-          <p>Réponse à incident PME (Defense-in-Depth, RBAC/AAA, MITRE ATT&amp;CK) et analyse comparative RIPv2 vs EIGRP.</p>
-        </div>
-
-        <div class="now-item">
-          <span class="now-tag">Localisation</span>
-          <p>Basée à Lille (Hauts-de-France).</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- PARCOURS SECTION -->
-    <section id="parcours">
-      <div class="section-header">
-        <h2>Parcours</h2>
-        <p>Formation en cybersécurité &amp; infrastructure et expériences en support technique international.</p>
-      </div>
-
-      <!-- FORMATION -->
-      <div class="parcours-group">
-        <div class="group-title">Formation</div>
-        <div class="timeline-grid">
-          <article class="card">
-            <div>
-              <div class="card-date">09/2026 — 07/2027 · en cours</div>
-              <h3>Bachelor 3 Administrateur d'Infrastructures Sécurisées (AIS)</h3>
-              <p class="card-org">École La Plateforme · Lille</p>
-              <ul>
-                <li>Segmentation réseau (VLAN, DMZ, filtrage)</li>
-                <li>Virtualisation (Proxmox, VMware ESXi, Hyper-V), sauvegarde et PRA</li>
-                <li>Microsoft Entra ID (MFA, accès conditionnel)</li>
-                <li>Supervision et SIEM, gestion des risques (EBIOS RM, ISO 27001, recommandations ANSSI)</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">VLAN / DMZ</span>
-              <span class="tag">Proxmox / ESXi</span>
-              <span class="tag">Entra ID</span>
-              <span class="tag">ISO 27001 / ANSSI</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-date">2010 — 2014</div>
-              <h3>Licence de Comptabilité</h3>
-              <p class="card-org">Université Van Lang</p>
-              <ul>
-                <li>Rigueur analytique, gestion financière et suivi budgétaire</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Gestion</span>
-              <span class="tag">Analyse</span>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- EXPÉRIENCES PROFESSIONNELLES -->
-      <div class="parcours-group">
-        <div class="group-title">Expérience professionnelle</div>
-        <div class="timeline-grid">
-          <article class="card">
-            <div>
-              <div class="card-date">2023 — Présent · en cours</div>
-              <h3>Reconversion en AIS</h3>
-              <p class="card-org">Lille, France</p>
-              <ul>
-                <li>Installation en France en 2024 et apprentissage autodidacte du français (niveau B2/C1 atteint en un an)</li>
-                <li>Admission sur sélection à une formation en cybersécurité, puis au titre professionnel Administrateur d'Infrastructures Sécurisées</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Cybersécurité</span>
-              <span class="tag">Systèmes &amp; Réseaux</span>
-              <span class="tag">Français B2/C1</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-date">03/2022 — 04/2023</div>
-              <h3>Responsable Qualité</h3>
-              <p class="card-org">Autonomous</p>
-              <ul>
-                <li>Formation d'une équipe de 10 techniciens aux outils et aux procédures internes</li>
-                <li>Rédaction de la documentation technique et suivi des indicateurs qualité</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Formation d'équipe</span>
-              <span class="tag">Documentation</span>
-              <span class="tag">KPI Qualité</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-date">03/2021 — 02/2022</div>
-              <h3>Technicienne Support N2</h3>
-              <p class="card-org">Autonomous</p>
-              <ul>
-                <li>Diagnostic et résolution d'incidents logiciels et firmware par semaine sur des produits domotiques connectés</li>
-                <li>Optimisation de la base de connaissances et des processus du centre d'aide</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Support N2</span>
-              <span class="tag">IoT / Firmware</span>
-              <span class="tag">Base de connaissances</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-date">11/2018 — 12/2019</div>
-              <h3>Spécialiste Service Client</h3>
-              <p class="card-org">Agoda</p>
-              <ul>
-                <li>Support technique multilingue pour des clients internationaux et des partenaires hôteliers</li>
-                <li>Contribution au déploiement de nouveaux outils et de nouvelles procédures</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Environnement international</span>
-              <span class="tag">Multilingue</span>
-              <span class="tag">Déploiement d'outils</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-date">10/2016 — 06/2018</div>
-              <h3>Technicienne Support N2</h3>
-              <p class="card-org">Fossil</p>
-              <ul>
-                <li>Support technique de niveau 2 sur des montres connectées et leurs applications</li>
-                <li>Tests produits et amélioration continue</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Support N2</span>
-              <span class="tag">Tests produits</span>
-              <span class="tag">Mobile &amp; Wearables</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-date">09/2014 — 04/2016</div>
-              <h3>Assistante de Direction</h3>
-              <p class="card-org">Dai Loc</p>
-              <ul>
-                <li>Gestion administrative, suivi financier et traduction anglais-vietnamien</li>
-              </ul>
-            </div>
-            <div class="tags">
-              <span class="tag">Coordination</span>
-              <span class="tag">Suivi financier</span>
-              <span class="tag">Traduction EN-VI</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPÉTENCES SECTION -->
-    <section id="skills">
-      <div class="section-header">
-        <h2>Compétences</h2>
-        <p>Outils, protocoles et méthodes classés par domaine technique.</p>
-      </div>
-
-      <div class="skills-grid">
-        <article class="card">
-          <div class="skill-card-head">
-            <div class="skill-badge">RA</div>
-            <div>
-              <h3>Réseaux &amp; Architecture</h3>
-              <span>Routage, segmentation &amp; protocoles</span>
-            </div>
-          </div>
-          <div class="tags">
-            <span class="tag">Routage &amp; Switching</span>
-            <span class="tag">Architectures LAN/WAN</span>
-            <span class="tag">VLAN</span>
-            <span class="tag">DMZ</span>
-            <span class="tag">Filtrage</span>
-            <span class="tag">TCP/IP</span>
-            <span class="tag">DNS</span>
-            <span class="tag">DHCP</span>
-            <span class="tag">HTTP/HTTPS</span>
-            <span class="tag">Équipements réseau</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="skill-card-head">
-            <div class="skill-badge">SV</div>
-            <div>
-              <h3>Systèmes &amp; Virtualisation</h3>
-              <span>Administration serveurs &amp; conteneurs</span>
-            </div>
-          </div>
-          <div class="tags">
-            <span class="tag">Linux (CLI, services, droits)</span>
-            <span class="tag">Windows Server</span>
-            <span class="tag">Active Directory</span>
-            <span class="tag">Microsoft Entra ID</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">Proxmox</span>
-            <span class="tag">VMware ESXi</span>
-            <span class="tag">Hyper-V</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="skill-card-head">
-            <div class="skill-badge">SS</div>
-            <div>
-              <h3>Sécurité &amp; Supervision</h3>
-              <span>Détection, analyse &amp; gestion des risques</span>
-            </div>
-          </div>
-          <div class="tags">
-            <span class="tag">Cisco CyberOps</span>
-            <span class="tag">Analyse d'incidents &amp; logs</span>
-            <span class="tag">Analyse trafic réseau</span>
-            <span class="tag">Supervision &amp; SIEM</span>
-            <span class="tag">Gestion des risques</span>
-            <span class="tag">EBIOS RM / ISO 27001 / ANSSI</span>
-            <span class="tag">CTF (SQLi, XSS, PrivEsc)</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="skill-card-head">
-            <div class="skill-badge">DQ</div>
-            <div>
-              <h3>Support Avancé, Documentation &amp; Qualité</h3>
-              <span>MCO, ITSM &amp; coordination</span>
-            </div>
-          </div>
-          <div class="tags">
-            <span class="tag">Diagnostic N2</span>
-            <span class="tag">Maintien en conditions opérationnelles</span>
-            <span class="tag">Jira</span>
-            <span class="tag">Zendesk</span>
-            <span class="tag">Fresh Desk</span>
-            <span class="tag">Procédures techniques</span>
-            <span class="tag">Indicateurs qualité</span>
-            <span class="tag">Formation d'équipe</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROJETS SECTION -->
-    <section id="projects">
-      <div class="section-header">
-        <h2>Projets</h2>
-        <p>Réalisations techniques en cybersécurité, réponse à incident et architecture réseau documentées sur GitHub.</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- PROJET 1 -->
-        <article class="card">
-          <div>
-            <div class="card-date">Étude de cas · Cybersécurité &amp; Gouvernance — nov. 2026</div>
-            <h3>SME Incident Response &amp; Defense-in-Depth</h3>
-            <p class="card-org">Réponse à incident, durcissement d'infrastructure &amp; Threat Intelligence</p>
-
-            <p class="card-desc">
-              Étude de cas complète de réponse à incident et de durcissement sécuritaire pour une PME, couvrant la défense en profondeur, l'architecture RBAC/AAA et le renseignement sur les menaces MITRE ATT&amp;CK.
-            </p>
-
-            <div class="pipeline">
-              <span>Incident Response</span>
-              <span class="pipeline-arrow">→</span>
-              <span>MITRE ATT&amp;CK</span>
-              <span class="pipeline-arrow">→</span>
-              <span>RBAC / AAA</span>
-              <span class="pipeline-arrow">→</span>
-              <span>Defense-in-Depth</span>
-            </div>
-
-            <ul>
-              <li>Analyse d'incident de bout en bout et cartographie des TTPs selon le référentiel MITRE ATT&amp;CK</li>
-              <li>Conception d'une architecture de contrôle d'accès basée sur les rôles (RBAC) et l'authentification AAA</li>
-              <li>Plan de durcissement (Security Hardening) multicouche adapté aux enjeux d'une PME</li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="tags">
-              <span class="tag">Incident Response</span>
-              <span class="tag">Defense-in-Depth</span>
-              <span class="tag">RBAC / AAA</span>
-              <span class="tag">MITRE ATT&amp;CK</span>
-              <span class="tag">Security Hardening</span>
-            </div>
-
-            <div class="project-footer">
-              <a href="https://github.com/odo42/sme-incident-response-defense-in-depth" target="_blank" class="repo-link">
-                Voir sur GitHub ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJET 2 -->
-        <article class="card">
-          <div>
-            <div class="card-date">Lab Réseau · Cisco Packet Tracer — nov. 2026</div>
-            <h3>RIPv2 vs EIGRP Failover Lab</h3>
-            <p class="card-org">Analyse comparative de routage dynamique &amp; haute disponibilité</p>
-
-            <p class="card-desc">
-              Analyse comparative de la convergence, du calcul des métriques et du comportement de basculement (failover) entre RIPv2 et EIGRP au sein d'une topologie redondante en diamant à 4 routeurs.
-            </p>
-
-            <div class="pipeline">
-              <span>Topologie 4 routeurs</span>
-              <span class="pipeline-arrow">→</span>
-              <span>RIPv2 vs EIGRP</span>
-              <span class="pipeline-arrow">→</span>
-              <span>Simulation de coupure</span>
-              <span class="pipeline-arrow">→</span>
-              <span>Analyse convergence</span>
-            </div>
-
-            <ul>
-              <li>Déploiement et configuration d'une topologie redondante en diamant à 4 routeurs sous Cisco Packet Tracer</li>
-              <li>Comparaison des métriques de routage (sauts RIPv2 vs bande passante/délai EIGRP)</li>
-              <li>Tests de basculement (failover) et mesure des temps de convergence lors d'une panne de lien</li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="tags">
-              <span class="tag">Cisco Packet Tracer</span>
-              <span class="tag">RIPv2</span>
-              <span class="tag">EIGRP</span>
-              <span class="tag">Routing Protocols</span>
-              <span class="tag">Failover &amp; Convergence</span>
-            </div>
-
-            <div class="project-footer">
-              <a href="https://github.com/odo42/ripv2-vs-eigrp-failover-lab" target="_blank" class="repo-link">
-                Voir sur GitHub ↗
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS & LANGUES SECTION -->
-    <section id="certif">
-      <div class="section-header">
-        <h2>Certifications &amp; Langues</h2>
-        <p>Certifications validées, langues parlées et centres d'intérêt.</p>
-      </div>
-
-      <div class="cert-grid">
-        <article class="card">
-          <div>
-            <div class="cert-issuer">DesCodeuses · Cisco</div>
-            <h3>Certificat Cisco CyberOps Associate</h3>
-            <span class="cert-status">Obtenu · 04/2026</span>
-            <p class="card-org">Analyse d'incidents de sécurité, surveillance des journaux, analyse du trafic réseau et opérations SOC.</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="cert-issuer">Langues</div>
-            <h3>Communication Internationale</h3>
-            <p class="card-org" style="margin-top: 10px;">
-              <strong>Vietnamien :</strong> Langue maternelle<br />
-              <strong>Anglais :</strong> Bilingue<br />
-              <strong>Français :</strong> Professionnel (B2/C1)
-            </p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="cert-issuer">Centres d'intérêt</div>
-            <h3>Curiosité Technique</h3>
-            <p class="card-org" style="margin-top: 10px;">
-              Documentation technique, sciences et bricolage (DIY).
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" style="border-bottom: none;">
-      <div class="section-header">
-        <h2>Me contacter</h2>
-        <p>
-          À la recherche d'un stage de 8 à 10 semaines en Réseaux &amp; Sécurité (Exploitation, Supervision &amp; Infrastructure) à partir du 12 avril 2027, avec possibilité de poursuite en alternance dès septembre 2027. Basée à Lille.
-        </p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-item">
-          <span>Email</span>
-          <a href="mailto:oanhdo42@gmail.com">oanhdo42@gmail.com</a>
-        </div>
-        <div class="contact-item">
-          <span>Téléphone</span>
-          <a href="tel:+33619358287">06 19 35 82 87</a>
-        </div>
-        <div class="contact-item">
-          <span>Zone</span>
-          <strong>Lille, France</strong>
-        </div>
-        <div class="contact-item">
-          <span>GitHub</span>
-          <a href="https://github.com/odo42" target="_blank">github.com/odo42</a>
-        </div>
-        <div class="contact-item">
-          <span>LinkedIn</span>
-          <a href="https://www.linkedin.com/in/oanhdo42" target="_blank">linkedin.com/oanhdo42</a>
-        </div>
-        <div class="contact-item">
-          <span>Portfolio</span>
-          <a href="https://odo42.github.io/" target="_blank">odo42.github.io</a>
-        </div>
-      </div>
-
-      <div class="hero-actions">
-        <a href="mailto:oanhdo42@gmail.com" class="btn btn-primary">Envoyer un email</a>
-        <a href="https://www.linkedin.com/in/oanhdo42" target="_blank" class="btn">Profil LinkedIn</a>
-        <a href="https://github.com/odo42" target="_blank" class="btn">GitHub</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    Oanh DO — Bachelor 3 Administrateur d'Infrastructures Sécurisées, École La Plateforme Lille —
-    <a href="https://github.com/odo42" target="_blank">github.com/odo42</a>
-  </footer>
-
-  <script>
-    const toggleBtn = document.getElementById('theme-toggle');
-    const htmlEl = document.documentElement;
-
-    toggleBtn.addEventListener('click', () => {
-      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
-      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      toggleBtn.textContent = isDark ? '◐ Sombre' : '◐ Clair';
-    });
-  </script>
+<p class="p1"><span class="s1">Oanh DO</span></p>
+<ul class="ul1">
+  <li class="li1"><span class="s2"></span><span class="s1">Profil</span></li>
+  <li class="li1"><span class="s2"></span><span class="s1">Parcours</span></li>
+  <li class="li1"><span class="s2"></span><span class="s1">Compétences</span></li>
+  <li class="li1"><span class="s2"></span><span class="s1">Projets</span></li>
+  <li class="li1"><span class="s2"></span><span class="s1">Certifications</span></li>
+  <li class="li1"><span class="s2"></span><span class="s1">Contact</span></li>
+</ul>
+<p class="p2"><span class="s3">Stage · Avril 2027 </span><span class="s4">◐</span><span class="s5"> Clair</span></p>
+<p class="p2"><span class="s3">Bachelor 3 AIS — École La Plateforme, Lille — 2026 / 2027</span></p>
+<h1 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Oanh DO</b></span></h1>
+<p class="p4"><span class="s3">Réseaux · Sécurité · Systèmes · Exploitation &amp; Supervision</span></p>
+<p class="p4"><span class="s3">Administratrice systèmes et réseaux en formation AIS à <b>La Plateforme Lille</b>, je m'appuie sur près de cinq ans d</span><span class="s6">'expérience en support technique et</span><span class="s3"> responsable qualité dans des environnements internationaux. J'ai diagnostiqué et résolu des incidents logiciels et matériels complexes, formé une équipe de dix techniciens et rédigé la documentation technique, et j'administre aujourd'hui des systèmes Linux et Windows Server en formation.</span></p>
+<p class="p2"><span class="s3">~5 ANS Support Tech &amp; Responsable Qualité</span></p>
+<p class="p2"><span class="s3">5 LABS Documentés GitHub</span></p>
+<p class="p2"><span class="s3">CISCO CyberOps Assoc.</span></p>
+<p class="p2"><span class="s3">FR / EN B2 &amp; Bilingue</span></p>
+<p class="p5"><span class="s7">Voir mes projets</span><span class="s8"> <a href="https://github.com/odo42"><span class="s9">GitHub</span></a> <a href="https://www.linkedin.com/in/oanhdo42"><span class="s9">LinkedIn</span></a> <a href="mailto:oanhdo42@gmail.com"><span class="s9">Contact</span></a></span></p>
+<p class="p2"><span class="s3">En ce moment — Objectif 2027</span></p>
+<p class="p2"><span class="s3">Recherche de stage</span></p>
+<p class="p4"><span class="s3">Réseaux &amp; Sécurité — Exploitation, Supervision &amp; Infrastructure (8 semaines dès le 12 avril 2027).</span></p>
+<p class="p2"><span class="s3">Poursuite d'études</span></p>
+<p class="p4"><span class="s3">Possibilité d'alternance dès septembre 2027 (Mastère / MSc Cloud, Sécurité et Infrastructure).</span></p>
+<p class="p2"><span class="s3">Labs &amp; Réalisations</span></p>
+<p class="p4"><span class="s3">Audit de sécurité et pentest d’un réseau segmenté, architecture multi-sites sur cinq implantations, réponse à incident PME et routage dynamique.</span></p>
+<p class="p2"><span class="s3">Localisation</span></p>
+<p class="p4"><span class="s3">Basée à Lille (Hauts-de-France).</span></p>
+<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Parcours</b></span></h2>
+<p class="p4"><span class="s3">Formation en cybersécurité &amp; infrastructure et expériences en support technique international.</span></p>
+<p class="p2"><span class="s3">Formation</span></p>
+<p class="p2"><span class="s3">09/2026 — 07/2027 · en cours</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Bachelor 3 Administrateur d'Infrastructures Sécurisées (AIS)</b></span></h3>
+<p class="p4"><span class="s3">École La Plateforme · Lille</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Segmentation réseau (VLAN, DMZ, filtrage)</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Virtualisation (Proxmox, VMware ESXi, Hyper-V), sauvegarde et PRA</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Microsoft Entra ID (MFA, accès conditionnel)</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Supervision et SIEM, gestion des risques (EBIOS RM, ISO 27001, recommandations ANSSI)</span></li>
+</ul>
+<p class="p2"><span class="s3">VLAN / DMZ Proxmox / ESXi Entra ID ISO 27001 / ANSSI</span></p>
+<p class="p2"><span class="s3">2010 — 2014</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Licence de Comptabilité</b></span></h3>
+<p class="p4"><span class="s3">Université Van Lang</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Rigueur analytique, gestion financière et suivi budgétaire</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Gestion Analyse</span></li>
+</ul>
+<p class="p2"><span class="s3">Expérience professionnelle</span></p>
+<p class="p2"><span class="s3">2023 — Présent · en cours</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Pause Professionnelle</b></span></h3>
+<p class="p4"><span class="s3">Lille, France</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Installation en France en 2024 et apprentissage autodidacte du français (du niveau A1 à B2 atteint en un an)</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Admission sur sélection à une formation en cybersécurité, puis au titre professionnel Administrateur d'Infrastructures Sécurisées</span></li>
+</ul>
+<p class="p2"><span class="s3">Cybersécurité Systèmes &amp; Réseaux Français B2</span></p>
+<p class="p2"><span class="s3">03/2022 — 04/2023</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Responsable Qualité</b></span></h3>
+<p class="p4"><span class="s3">Autonomous</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Formation d'une équipe de 10 techniciens aux outils et aux procédures internes</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Rédaction de la documentation technique et suivi des indicateurs qualité</span></li>
+</ul>
+<p class="p2"><span class="s3">Formation d'équipe Documentation KPI Qualité</span></p>
+<p class="p2"><span class="s3">03/2021 — 02/2022</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Technicienne Support N2</b></span></h3>
+<p class="p4"><span class="s3">Autonomous</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Diagnostic et résolution d'incidents logiciels et firmware sur des produits domotiques connectés</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Optimisation de la base de connaissances et des processus du centre d'aide</span></li>
+</ul>
+<p class="p2"><span class="s3">Support N2 IoT / Firmware Base de connaissances</span></p>
+<p class="p2"><span class="s3">11/2018 — 12/2019</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Spécialiste Service Client</b></span></h3>
+<p class="p4"><span class="s3">Agoda</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Support technique multilingue pour des clients internationaux et des partenaires hôteliers</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Contribution au déploiement de nouveaux outils et de nouvelles procédures</span></li>
+</ul>
+<p class="p2"><span class="s3">Environnement international Multilingue Déploiement d'outils</span></p>
+<p class="p2"><span class="s3">10/2016 — 06/2018</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Technicienne Support N2</b></span></h3>
+<p class="p4"><span class="s3">Fossil</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Support technique de niveau 2 sur des montres connectées et leurs applications</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Tests produits et amélioration continue</span></li>
+</ul>
+<p class="p2"><span class="s3">Support N2 Tests produits Mobile &amp; Wearables</span></p>
+<p class="p2"><span class="s3">09/2014 — 04/2016</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Assistante de Direction</b></span></h3>
+<p class="p4"><span class="s3">Dai Loc</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Gestion administrative, suivi financier et traduction anglais-vietnamien</span></li>
+</ul>
+<p class="p2"><span class="s3">Coordination Suivi financier Traduction EN-VI</span></p>
+<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Compétences</b></span></h2>
+<p class="p4"><span class="s3">Outils, protocoles et méthodes classés par domaine technique.</span></p>
+<p class="p2"><span class="s3">RA</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Réseaux &amp; Architecture</b></span></h3>
+<p class="p2"><span class="s3">Routage, segmentation &amp; protocoles</span></p>
+<p class="p2"><span class="s3">Routage &amp; Switching Architectures LAN/WAN VLAN DMZ Filtrage TCP/IP DNS DHCP HTTP/HTTPS Équipements réseau</span></p>
+<p class="p2"><span class="s3">SV</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Systèmes &amp; Virtualisation</b></span></h3>
+<p class="p2"><span class="s3">Administration serveurs &amp; conteneurs</span></p>
+<p class="p2"><span class="s3">Linux (CLI, services, droits) Windows Server Active Directory Microsoft Entra ID Docker Kubernetes Proxmox VMware ESXi Hyper-V</span></p>
+<p class="p2"><span class="s3">SS</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Sécurité &amp; Supervision</b></span></h3>
+<p class="p2"><span class="s3">Détection, analyse &amp; gestion des risques</span></p>
+<p class="p2"><span class="s3">Cisco CyberOps Analyse d'incidents &amp; logs Analyse trafic réseau Supervision &amp; SIEM Gestion des risques EBIOS RM / ISO 27001 / ANSSI CTF (SQLi, XSS, PrivEsc)</span></p>
+<p class="p2"><span class="s3">DQ</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Support Avancé, Documentation &amp; Qualité</b></span></h3>
+<p class="p2"><span class="s3">MCO, ITSM &amp; coordination</span></p>
+<p class="p2"><span class="s3">Diagnostic N2 Maintien en conditions opérationnelles Jira Zendesk Fresh Desk Procédures techniques Indicateurs qualité Formation d'équipe</span></p>
+<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Projets</b></span></h2>
+<p class="p4"><span class="s3">Projets pratiques en audit de sécurité, tests d’intrusion, architecture réseau multi-sites et réponse à incident, documentés sur GitHub.</span></p>
+<p class="p2"><span class="s3">Étude de cas · Cybersécurité &amp; Gouvernance — nov. 2026</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>SME Incident Response &amp; Defense-in-Depth</b></span></h3>
+<p class="p4"><span class="s3">Réponse à incident, durcissement d'infrastructure &amp; Threat Intelligence</span></p>
+<p class="p4"><span class="s3">Étude de cas complète de réponse à incident et de durcissement sécuritaire pour une PME, couvrant la défense en profondeur, l'architecture RBAC/AAA et le renseignement sur les menaces MITRE ATT&amp;CK.</span></p>
+<p class="p2"><span class="s3">Incident Response </span><span class="s10">→</span><span class="s3"> MITRE ATT&amp;CK </span><span class="s10">→</span><span class="s3"> RBAC / AAA </span><span class="s10">→</span><span class="s3"> Defense-in-Depth</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Analyse d'incident de bout en bout et cartographie des TTPs selon le référentiel MITRE ATT&amp;CK</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Conception d'une architecture de contrôle d'accès basée sur les rôles (RBAC) et l'authentification AAA</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Plan de durcissement (Security Hardening) multicouche adapté aux enjeux d'une PME</span></li>
+</ul>
+<p class="p2"><span class="s3">Incident Response Defense-in-Depth RBAC / AAA MITRE ATT&amp;CK Security Hardening</span></p>
+<p class="p5"><span class="s1"><a href="https://github.com/odo42/sme-incident-response-defense-in-depth">Voir sur GitHub <span class="s11">↗</span></a></span></p>
+<p class="p2"><span class="s3">Lab Réseau · Cisco Packet Tracer<span class="Apple-converted-space"> </span></span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>RIPv2 vs EIGRP Failover Lab</b></span></h3>
+<p class="p4"><span class="s3">Analyse comparative de routage dynamique &amp; haute disponibilité</span></p>
+<p class="p4"><span class="s3">Analyse comparative de la convergence, du calcul des métriques et du comportement de basculement (failover) entre RIPv2 et EIGRP au sein d'une topologie redondante en diamant à 4 routeurs.</span></p>
+<p class="p2"><span class="s3">Topologie 4 routeurs </span><span class="s10">→</span><span class="s3"> RIPv2 vs EIGRP </span><span class="s10">→</span><span class="s3"> Simulation de coupure </span><span class="s10">→</span><span class="s3"> Analyse convergence</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Déploiement et configuration d'une topologie redondante en diamant à 4 routeurs sous Cisco Packet Tracer</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Comparaison des métriques de routage (sauts RIPv2 vs bande passante/délai EIGRP)</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Tests de basculement (failover) et mesure des temps de convergence lors d'une panne de lien</span></li>
+</ul>
+<p class="p2"><span class="s3">Cisco Packet Tracer RIPv2 EIGRP Routing Protocols Failover &amp; Convergence</span></p>
+<p class="p5"><span class="s1"><a href="https://github.com/odo42/ripv2-vs-eigrp-failover-lab">Voir sur GitHub <span class="s11">↗</span></a></span></p>
+<p class="p2"><span class="s3">Lab cybersécurité · Audit &amp; tests d'intrusion</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Multi-Segment Penetration Testing Lab</b></span></h3>
+<p class="p4"><span class="s3">Audit de sécurité d'une infrastructure segmentée · DMZ, réseau interne &amp; production</span></p>
+<p class="p4"><span class="s3">Simulation d'un audit de sécurité et d'un test d'intrusion sur une infrastructure d'entreprise composée de huit hôtes répartis sur plusieurs segments réseau. Le projet documente les vulnérabilités identifiées, leur niveau de criticité et les mesures correctives proposées.</span></p>
+<p class="p2"><span class="s3">Reconnaissance &amp; audit </span><span class="s10">→</span><span class="s3"> Évaluation des risques </span><span class="s10">→</span><span class="s3"> Constats </span><span class="s10">→</span><span class="s3"> Remédiation</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Évaluation de la sécurité des segments DMZ, interne et production dans un environnement de laboratoire autorisé</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Qualification et priorisation des constats à l'aide de CVSS v3.1 et de référentiels tels qu'OWASP Top 10</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Rédaction de recommandations : gestion des secrets, durcissement SSH, segmentation réseau et sécurisation des services</span></li>
+</ul>
+<p class="p2"><span class="s3">Pentest Security Audit OWASP Top 10 CVSS v3.1 ANSSI Remediation</span></p>
+<p class="p5"><span class="s1"><a href="https://github.com/odo42/multi-segment-pentest-lab">Voir sur GitHub <span class="s11">↗</span></a></span></p>
+<p class="p2"><span class="s3">Lab réseau · Cisco Packet Tracer</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Multi-Site Enterprise Network &amp; Improvements</b></span></h3>
+<p class="p4"><span class="s3">Conception réseau multi-sites, routage, commutation &amp; recommandations de sécurité</span></p>
+<p class="p4"><span class="s3">Conception et configuration d'un réseau d'entreprise reliant cinq sites à un fournisseur d'accès simulé. Le laboratoire combine routage EIGRP, segmentation VLAN, services DHCP, connectivité Internet et analyse des axes d'amélioration de l'infrastructure.</span></p>
+<p class="p2"><span class="s3">5 sites </span><span class="s10">→</span><span class="s3"> Routage &amp; Switching </span><span class="s10">→</span><span class="s3"> Services réseau </span><span class="s10">→</span><span class="s3"> Security Review</span></p>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s3">Configuration EIGRP, VLAN/VTP, EtherChannel LACP, DHCP relay et NAT/PAT</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Mise en œuvre de configurations ACL et de sauvegardes TFTP dans une topologie multi-sites</span></li>
+  <li class="li2"><span class="s2"></span><span class="s3">Analyse des risques et proposition d'améliorations : AAA, filtrage inter-VLAN, redondance, durcissement Layer 2 et supervision</span></li>
+</ul>
+<p class="p2"><span class="s3">Cisco Packet Tracer EIGRP VLAN / VTP LACP DHCP NAT / PAT ACL</span></p>
+<p class="p5"><span class="s1"><a href="https://github.com/odo42/multisite-enterprise-network-improvements-lab">Voir sur GitHub <span class="s11">↗</span></a></span></p>
+<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Certifications &amp; Langues</b></span></h2>
+<p class="p4"><span class="s3">Certifications validées, langues parlées et centres d'intérêt.</span></p>
+<p class="p2"><span class="s3">DesCodeuses · Cisco</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Certificat Cisco CyberOps Associate</b></span></h3>
+<p class="p2"><span class="s3">Obtenu · 04/2026</span></p>
+<p class="p4"><span class="s3">Analyse d'incidents de sécurité, surveillance des journaux, analyse du trafic réseau et opérations SOC.</span></p>
+<p class="p2"><span class="s3">Langues</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Communication Internationale</b></span></h3>
+<p class="p4"><span class="s3"><b>Vietnamien :</b> Langue maternelle<br>
+<b>Anglais :</b> Bilingue<br>
+<b>Français :</b> Professionnel (B2)</span></p>
+<p class="p2"><span class="s3">Centres d'intérêt</span></p>
+<h3 style="margin: 0.0px 0.0px 14.0px 0.0px; font: 14.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Curiosité Technique</b></span></h3>
+<p class="p4"><span class="s3">Documentation technique, sciences et bricolage (DIY).</span></p>
+<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s3"><b>Me contacter</b></span></h2>
+<p class="p4"><span class="s3">À la recherche d'un stage de 8 semaines en Réseaux &amp; Sécurité (Exploitation, Supervision &amp; Infrastructure) à partir du 12 avril 2027, avec possibilité de poursuite en alternance dès septembre 2027. Basée à Lille.</span></p>
+<p class="p5"><span class="s8">Email <a href="mailto:oanhdo42@gmail.com"><span class="s9">oanhdo42@gmail.com</span></a></span></p>
+<p class="p5"><span class="s8">Téléphone <a href="tel:+33619358287"><span class="s9">06 19 35 82 87</span></a></span></p>
+<p class="p2"><span class="s3">Zone <b>Lille, France</b></span></p>
+<p class="p5"><span class="s8">Portfolio <a href="https://odo42.github.io/"><span class="s9">odo42.github.io</span></a></span></p>
+<p class="p5"><span class="s8">GitHub <a href="https://github.com/odo42"><span class="s9">github.com/odo42</span></a></span></p>
+<p class="p5"><span class="s8">LinkedIn <a href="https://www.linkedin.com/in/oanhdo42"><span class="s9">linkedin.com/in/oanhdo42</span></a></span></p>
+<p class="p5"><span class="s1"><a href="mailto:oanhdo42@gmail.com">Envoyer un email</a></span><span class="s8"> <a href="https://www.linkedin.com/in/oanhdo42"><span class="s9">Profil LinkedIn</span></a> <a href="https://github.com/odo42"><span class="s9">GitHub</span></a></span></p>
+<p class="p2"><span class="s3">Oanh DO — Bachelor 3 Administrateur d'Infrastructures Sécurisées, École La Plateforme Lille — <a href="https://github.com/odo42"><span class="s12">github.com/odo42</span></a></span></p>
 </body>
 </html>
